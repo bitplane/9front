@@ -781,12 +781,6 @@ leafsort(ulong *leafcount, ushort *leafmap, int a, int n)
 static void
 fatal(char *fmt, ...)
 {
-	char buf[512];
-	va_list arg;
-
-	va_start(arg, fmt);
-	doprint(buf, buf+sizeof(buf), fmt, arg);
-	va_end(arg);
-
+	USED(fmt);
 	longjmp(errjmp, 1);
 }
