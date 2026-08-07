@@ -66,4 +66,5 @@ main(int argc, char **argv)
 	n = putc3(&hdr[MAGSIZE + m], 0);
 	clearsect(nsects - 1);
 	writedata(0, nsects - 1, hdr, MAGSIZE + m + n, 0);
+	exits(nil);
 }
