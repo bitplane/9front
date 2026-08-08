@@ -46,6 +46,7 @@ enum {
 		
 	IFLS	=	0x34>>2,
 	IMSC	=	0x38>>2,
+		RTIM	= 1<<6,
 		TXIM	= 1<<5,
 		RXIM	= 1<<4,
 
@@ -149,7 +150,7 @@ enable(Uart *uart, int ie)
 	disable(uart);
 	if(ie){
 		intrenable(IRQuart, interrupt, uart, BUSUNKNOWN, uart->name);
-		reg[IMSC] = TXIM|RXIM;
+		reg[IMSC] = TXIM|RTIM|RXIM;
 	}
 	uarton(uart);
 }
